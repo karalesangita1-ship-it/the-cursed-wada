@@ -3923,6 +3923,12 @@ export class GameEngine {
 
     this.mansion.pendulum.rotation.z = Math.sin(this.elapsedSeconds * 2.1) * 0.14;
     this.mansion.rockingChair.rotation.x = Math.sin(this.elapsedSeconds * 1.4) * 0.08;
+    const flames = this.mansion.candleFlames;
+    for (let i = 0; i < flames.length; i++) {
+      const f = flames[i];
+      const wobble = 0.88 + Math.sin(this.elapsedSeconds * 11.5 + i * 1.9) * 0.12 + Math.cos(this.elapsedSeconds * 19.3 + i * 0.7) * 0.06;
+      f.scale.set(0.95 + (wobble - 0.88) * 0.35, wobble, 0.95 + (wobble - 0.88) * 0.35);
+    }
 
     const dustAttr = this.mansion.dustPoints.geometry.getAttribute('position') as THREE.BufferAttribute;
     for (let i = 0; i < dustAttr.count; i++) {

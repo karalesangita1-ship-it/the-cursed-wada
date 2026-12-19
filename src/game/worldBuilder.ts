@@ -47,6 +47,7 @@ import {
 } from './props';
 import { EVIDENCE_BY_ID } from './evidenceData';
 import { buildAllFramedPhotos, FramedPhotoEntity } from './familyPhotos';
+import { buildHouseDecor } from './houseDecor';
 import { createProceduralTextures } from './textures';
 import { buildOutdoorWorld, BuiltOutdoorWorld } from './outdoorWorld';
 import {
@@ -94,6 +95,7 @@ export interface BuiltMansion {
   dustPoints: THREE.Points;
   pendulum: THREE.Group;
   rockingChair: THREE.Group;
+  candleFlames: THREE.Mesh[];
   secretWallMesh: THREE.Mesh;
   secretWallCollider: BoxCollider;
   outdoor: BuiltOutdoorWorld;
@@ -561,6 +563,13 @@ export function buildMansionWorld(
     interactables,
     renderer.capabilities.getMaxAnisotropy()
   );
+
+  const houseDecor = buildHouseDecor(
+    scene,
+    mats,
+    renderer.capabilities.getMaxAnisotropy()
+  );
+  houseDecor.colliders.forEach((c) => colliders.push(c));
 
   const addWadaRug = (x: number, y: number, z: number, w: number, d: number) => {
     const r = new THREE.Mesh(new THREE.BoxGeometry(w, 0.018, d), mats.crimsonFabric);
@@ -1383,6 +1392,7 @@ export function buildMansionWorld(
     dustPoints,
     pendulum: clockObj.pendulum,
     rockingChair,
+    candleFlames: houseDecor.candleFlames,
     secretWallMesh,
     secretWallCollider,
     outdoor,
@@ -1399,6 +1409,9 @@ export function buildMansionWorld(
       familyPhotoBuild.disposableTexs.forEach((t) => t.dispose());
       familyPhotoBuild.disposableMats.forEach((m) => m.dispose());
       familyPhotoBuild.disposableGeos.forEach((g) => g.dispose());
+      houseDecor.disposableTexs.forEach((t) => t.dispose());
+      houseDecor.disposableMats.forEach((m) => m.dispose());
+      houseDecor.disposableGeos.forEach((g) => g.dispose());
       outdoor.disposableMats.forEach((m) => m.dispose());
       outdoor.disposableGeos.forEach((g) => g.dispose());
       undergroundSec.disposableMats.forEach((m) => m.dispose());
