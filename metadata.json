@@ -1,0 +1,8 @@
+{
+  "name": "The Cursed Wada House 13",
+  "description": "Escape a terrifying haunted Indian mansion, solve chilling puzzles, and outsmart a relentless supernatural entity in realistic 3D.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

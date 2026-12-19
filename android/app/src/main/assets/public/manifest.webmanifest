@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "The Cursed Wada: House No. 13",
+  "short_name": "Wada No. 13",
+  "description": "Explore an abandoned Indian mansion, outsmart a supernatural stalker, solve mechanical puzzles, and survive Wada No. 13.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "theme_color": "#090808",
+  "background_color": "#090808",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

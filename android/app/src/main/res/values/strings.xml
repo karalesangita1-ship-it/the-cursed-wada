@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">THE CURSED WADA</string>
+    <string name="title_activity_main">THE CURSED WADA</string>
+    <string name="package_name">com.abhishekkarale.cursedwada</string>
+    <string name="custom_url_scheme">com.abhishekkarale.cursedwada</string>
+</resources>

@@ -1,0 +1,14 @@
+{
+  "appId": "com.abhishekkarale.cursedwada",
+  "appName": "THE CURSED WADA",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#090808",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}
